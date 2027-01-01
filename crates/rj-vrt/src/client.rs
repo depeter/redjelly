@@ -71,12 +71,14 @@ impl Client {
     }
 
     async fn gql(&self, query: &str, variables: Value) -> Result<Value, Error> {
+        // VRT rejects a document with an unused fragment.
+        let query = if query.contains("...tile") { format!("{query}\n{TILE}") } else { query.to_owned() };
         let mut rb = self
             .http
             .post(GRAPHQL)
             .header("x-vrt-client-name", "WEB")
             .header("x-vrt-client-version", CLIENT_VERSION)
-            .json(&json!({ "query": format!("{query}\n{TILE}"), "variables": variables }));
+            .json(&json!({ "query": query, "variables": variables }));
         if let Some(t) = &self.token {
             rb = rb.bearer_auth(t);
         }

@@ -280,7 +280,7 @@ impl Page {
         let mut p = Page {
             kind: page["__typename"].as_str().unwrap_or_default().into(),
             title: page["title"].as_str().unwrap_or_default().into(),
-            description: header["description"].as_str().unwrap_or_default().into(),
+            description: header["richDescription"]["text"].as_str().unwrap_or_default().trim().into(),
             image: header["image"]["templateUrl"].as_str().map(resize),
             sections: out,
             ..Default::default()

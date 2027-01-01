@@ -19,7 +19,7 @@ query Page($pageId: ID!, $first: Int!) {
     ... on ProgramPage {
       header {
         ... on PageHeader {
-          description
+          richDescription { text }
           image { templateUrl }
           actionItems { title action { __typename ... on FavoriteAction { id favorite } ... on LinkAction { link } } }
         }

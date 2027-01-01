@@ -1299,7 +1299,7 @@
     }
    ],
    "header": {
-    "description": null,
+    "richDescription": null,
     "image": {
      "templateUrl": "https://images.vrt.be/orig/2025/08/28/f6a2f188-fb53-430a-b773-5f9dce863ece.jpg?gravity=49p%2C0p"
     },
